@@ -121,7 +121,13 @@ fn clean() {
             error_out("Unable to run nh clean");
         }
         if boot {
-            todo!();
+            if let Ok(c) = Command::new("nh").args(["os", "boot", "--ask"]).spawn() {
+                if let Err(e) = c.wait_with_output() {
+                    error_out(format!("Unable to rebuild boot with nh, {e}"));
+                }
+            } else {
+                error_out("Unable to rebuild boot with nh");
+            }
         }
         if optimize && let Ok(c) = Command::new("nix").args(["store", "optimise"]).spawn() {
             if let Err(e) = c.wait_with_output() {
