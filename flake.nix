@@ -35,7 +35,14 @@
         # "somecrate-0.1.0" = lib.fakeHash;
       };
     };
-    linux = rust.buildRustPackage {
+    default = pkgs.rustPlatform.buildRustPackage {
+      inherit pname version src cargoLock;
+      buildInputs = [
+        # Additional build deps for linux
+      ];
+    };
+
+    linux-debug = rust.buildRustPackage {
       inherit pname version src cargoLock;
       buildInputs = [
         # Additional build deps for linux
@@ -52,8 +59,8 @@
     };
   in {
     packages.${system} = {
-      default = linux;
-      linux = linux;
+      default = default;
+      linux = linux-debug;
       windows = windows;
     };
 
