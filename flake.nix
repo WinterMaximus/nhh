@@ -85,6 +85,8 @@
         (pkgs.writeShellScriptBin "logout" "cargo logout")
       ];
       env.RUST_SRC_PATH = "${pkgs.rustPlatform.rustLibSrc}";
+      env.NHH_DEVSHELLS_DIR = "~/nixconf/devshells/scripts";
+      env.NHH_NIXOS_DIR = "~/nixconf";
       shellHook = ''
         cargo check
         echo "Entering rust environment. Using:"
