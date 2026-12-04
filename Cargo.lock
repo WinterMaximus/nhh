@@ -224,7 +224,7 @@ dependencies = [
 
 [[package]]
 name = "nhh"
-version = "0.1.0"
+version = "0.1.2"
 dependencies = [
  "enum-display",
  "inquire",
